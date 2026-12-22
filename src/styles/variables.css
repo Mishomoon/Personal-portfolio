@@ -1,0 +1,37 @@
+
+:root {
+  /* Backgrounds */
+  --color-background: #211a21;
+  --color-background-secondary: #2a222b;
+  --color-surface: #332936;
+  --color-surface-hover: #3d3040;
+
+  /* Accent colours */
+  --color-primary: #a77d99;
+  --color-primary-light: #c4a0b9;
+  --color-accent: #b6a0c9;
+
+  /* Text */
+  --color-text: #f5f0f3;
+  --color-text-secondary: #c0b5bf;
+  --color-text-muted: #938792;
+
+  /* Borders */
+  --color-border: rgba(245, 240, 243, 0.10);
+
+  /* Typography */
+  --font-heading: "DM Serif Display", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* Spacing */
+  --section-padding: 100px;
+  --container-width: 1160px;
+
+  /* Rounded corners */
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 20px;
+
+  /* Effects */
+  --transition: 0.3s ease;
+}

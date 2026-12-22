@@ -1,0 +1,438 @@
+
+/* =================================
+   SKILLS SECTION
+================================= */
+
+.skills {
+  padding: 85px 0;
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.skills-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.skills-eyebrow {
+  color: var(--color-primary-light);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.skills-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.skills-heading h2 span {
+  color: var(--color-primary-light);
+}
+
+.skills-heading p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+
+/* =================================
+   TWO COLUMN LAYOUT
+================================= */
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.soft-skills,
+.technical-skills {
+  min-width: 0;
+}
+
+.skills-subheading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 44px;
+  margin-bottom: 35px;
+}
+
+.skills-subheading h3 {
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 400;
+  color: var(--color-primary-light);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.heading-line {
+  width: 35px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--color-primary-light);
+}
+
+
+/* =================================
+   SOFT SKILLS
+================================= */
+
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.soft-skill-card {
+  min-height: 145px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
+}
+
+.soft-skill-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-light);
+  background: var(--color-background-secondary);
+}
+
+.soft-skill-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(190, 135, 165, 0.13);
+  color: var(--color-primary-light);
+  font-size: 21px;
+}
+
+.soft-skill-number {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.soft-skill-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+/* =================================
+   TECHNICAL SKILLS ORBIT
+================================= */
+
+.technical-skills {
+  min-width: 0;
+}
+
+.skills-orbit-area {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+/* STATIC CIRCLES */
+
+.orbit-circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(190, 135, 165, 0.32);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+
+.orbit-circle-outer {
+  width: 89.3%;
+  height: 89.3%;
+}
+
+.orbit-circle-middle {
+  width: 64.3%;
+  height: 64.3%;
+}
+
+.orbit-circle-inner {
+  width: 39.3%;
+  height: 39.3%;
+}
+
+
+/* ANIMATED DOTS */
+
+.orbit-dot-track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-dot-outer {
+  width: 89.3%;
+  height: 89.3%;
+  animation: orbit-spin 24s linear infinite;
+}
+
+.orbit-dot-middle {
+  width: 60.7%;
+  height: 60.7%;
+  animation: orbit-spin 19s linear infinite reverse;
+}
+
+.orbit-dot-inner {
+  width: 32.1%;
+  height: 32.1%;
+  animation: orbit-spin 14s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: var(--color-primary-light);
+  box-shadow: 0 0 10px var(--color-primary-light),
+              0 0 20px rgba(190, 135, 165, 0.6);
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* =================================
+   SKILL LABELS
+================================= */
+
+.orbit-label-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbit-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 13px;
+  border: 1px solid rgba(190, 135, 165, 0.55);
+  border-radius: 30px;
+
+  background: var(--color-background);
+  color: var(--color-text);
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+
+  transition: border-color 0.25s ease,
+              background 0.25s ease,
+              color 0.25s ease;
+
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.orbit-label:hover {
+  border-color: var(--color-primary-light);
+  background: var(--color-surface);
+  color: var(--color-primary-light);
+  z-index: 5;
+}
+
+/* INNER RING */
+
+.orbit-label-inner {
+  font-size: 11px;
+  padding: 8px 12px;
+}
+
+/* MIDDLE RING */
+
+.orbit-label-middle {
+  font-size: 10px;
+}
+
+/* OUTER RING */
+
+.orbit-label-outer {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+/* =================================
+   CENTRE
+================================= */
+
+.skills-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  z-index: 3;
+}
+
+.skills-center-symbol {
+  font-family: monospace;
+  font-size: 25px;
+  color: var(--color-primary-light);
+}
+
+.skills-center-text {
+  font-size: 9px;
+  color: var(--color-text-secondary);
+}
+
+
+.orbit-caption {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-dot-track {
+    animation: none;
+  }
+
+  .soft-skill-card {
+    transition: none;
+  }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1100px) {
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 65px;
+  }
+
+  .soft-skills-grid {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .skills-orbit-area {
+    max-width: 560px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .skills {
+    padding: 60px 0;
+  }
+
+  .skills-heading {
+    margin-bottom: 40px;
+  }
+
+  .skills-heading h2 {
+    font-size: 31px;
+  }
+
+  .skills-heading p {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .skills-subheading h3 {
+    font-size: 23px;
+  }
+
+  .soft-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .soft-skill-card {
+    min-height: 125px;
+    padding: 13px;
+  }
+
+  .skills-orbit-area {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .orbit-label {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+
+  .orbit-label-middle,
+  .orbit-label-outer {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  .skills-center-text {
+    font-size: 8px;
+  }
+}

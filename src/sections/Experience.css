@@ -1,0 +1,145 @@
+
+.experience-section {
+  padding: 85px 0;
+}
+
+.experience-heading {
+  margin-bottom: 42px;
+}
+
+.experience-heading h2 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.experience-heading h2 span {
+  color: var(--accent, #b58a9f);
+}
+
+.experience-heading p {
+  color: var(--text-muted, #a99da8);
+  max-width: 500px;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.experience-column-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: var(--text, #f1eaf0);
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 15px;
+  padding: 0 0 25px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-index {
+  color: var(--accent, #b58a9f);
+  font-size: 0.8rem;
+  padding-top: 4px;
+}
+
+.experience-item-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+}
+
+.experience-item h4,
+.education-item h4 {
+  font-size: 0.98rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.experience-period,
+.education-period {
+  color: var(--accent, #b58a9f);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.experience-company,
+.education-subject {
+  display: block;
+  color: var(--text-muted, #a99da8);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.experience-details p,
+.education-item p {
+  color: var(--text-muted, #a99da8);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin: 9px 0 0;
+}
+
+.education-item {
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.education-item h4 {
+  margin-top: 12px;
+}
+
+.education-item p {
+  margin-top: 8px;
+}
+
+/* CLICKABLE ORGANISATION AND EDUCATION LINKS */
+
+.experience-link,
+.education-link {
+  display: inline-block;
+  color: var(--accent, #b58a9f);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.experience-link {
+  margin-top: 5px;
+  font-size: 0.85rem;
+}
+
+.education-link {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.experience-link:hover,
+.education-link:hover {
+  color: var(--text, #f1eaf0);
+  text-decoration: underline;
+}
+
+.experience-link:focus-visible,
+.education-link:focus-visible {
+  outline: 2px solid var(--accent, #b58a9f);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
