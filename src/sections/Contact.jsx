@@ -82,7 +82,10 @@ function Contact() {
                     setError("");
                   }}
                 >
-                  Send another message <span>↗</span>
+                  Send another message
+<svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+  <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+</svg>
                 </button>
               </div>
             ) : (
@@ -163,7 +166,12 @@ function Contact() {
                   disabled={sending}
                 >
                   {sending ? "Sending..." : "Send message"}
-                  {!sending && <span>↗</span>}
+                  {!sending && (
+  <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)}
+                
                 </button>
               </form>
             )}
@@ -178,27 +186,34 @@ function Contact() {
             </div>
 
             <div className="contact-group">
-              <span className="contact-label">LINKEDIN</span>
-              <a
-                href="https://www.linkedin.com/in/mashair-jafer-9097232aa/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Connect with me ↗
-              </a>
-            </div>
+  <span className="contact-label">EMAIL</span>
+  <a href="mailto:mashairjafer3@gmail.com">
+    mashairjafer3@gmail.com
+    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </a>
+</div>
 
-            <div className="contact-group">
-              <span className="contact-label">GITHUB</span>
-              <a
-                href="https://github.com/Mishomoon"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Explore my repositories ↗
-              </a>
-            </div>
+<div className="contact-group">
+  <span className="contact-label">LINKEDIN</span>
+  <a href="https://www.linkedin.com/in/mashair-jafer-9097232aa/" target="_blank" rel="noreferrer">
+    Connect with me
+    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </a>
+</div>
 
+<div className="contact-group">
+  <span className="contact-label">GITHUB</span>
+  <a href="https://github.com/Mishomoon" target="_blank" rel="noreferrer">
+    Explore my repositories
+    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </a>
+</div>
             <div className="contact-group">
               <span className="contact-label">LOCATION</span>
               <p>Oulu, Finland</p>
@@ -207,12 +222,18 @@ function Contact() {
             <div className="contact-cv">
               <span className="contact-label">DOWNLOAD MY CV</span>
               <div className="cv-links">
-                <a href="/cv/Mashair-Jafer-CV-English.pdf" download>
-                  English CV ↓
-                </a>
-                <a href="/cv/Mashair-Jafer-CV-Finnish.pdf" download>
-                  Finnish CV ↓
-                </a>
+              <a href="/cv/Mashair_Jafer_CV_2026.pdf" download>
+  English CV
+  <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 2V12M4.5 8.5L8 12L11.5 8.5M3 14H13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+</a>
+               <a href="/cv/Mashair_Jafer_CV_2026.pdf" download>
+  Finnish CV
+  <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 2V12M4.5 8.5L8 12L11.5 8.5M3 14H13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+</a>
               </div>
             </div>
           </div>

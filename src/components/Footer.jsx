@@ -19,25 +19,21 @@ function Footer() {
             <a href="#contact">Contact</a>
           </nav>
 
-          <div className="footer-socials">
-            <a
-              href="https://github.com/Mishomoon"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              GitHub ↗
-            </a>
+         <div className="footer-socials">
+  <a href="https://github.com/Mishomoon" target="_blank" rel="noreferrer">
+    GitHub
+    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </a>
 
-            <a
-              href="https://www.linkedin.com/in/mashair-jafer-9097232aa/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
+  <a href="https://www.linkedin.com/in/mashair-jafer-9097232aa/" target="_blank" rel="noreferrer">
+    LinkedIn
+    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </a>
+</div>
         </div>
 
         <div className="footer-bottom">

@@ -117,25 +117,33 @@ function Projects() {
         ))}
       </div>
 
-      <div className="project-links">
-        {project.demo && (
-          <span className="project-demo-link">
-            Live Demo ↗
-          </span>
-        )}
+      
+<div className="project-links">
+  {project.demo && (
+    <span className="project-demo-link">
+      Live Demo
+      <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  )}
 
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => event.stopPropagation()}
-          >
-            GitHub ↗
-          </a>
-        )}
-      </div>
+  {project.github && (
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noreferrer"
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      GitHub
+      <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </a>
+  )}
+</div>
+
     </div>
   </article>
 ))}

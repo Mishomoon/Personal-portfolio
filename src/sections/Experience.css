@@ -143,3 +143,16 @@
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+.link-arrow {
+  display: inline-block;
+  font-size: 0.8em;
+  margin-left: 3px;
+  color: var(--color-primary-light);
+  transition: transform 0.2s ease;
+}
+
+.experience-link:hover .link-arrow,
+.education-link:hover .link-arrow {
+  transform: translate(2px, -2px);
+}

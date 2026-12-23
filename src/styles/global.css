@@ -386,3 +386,19 @@ section {
     transition: none;
   }
 }
+
+.external-link-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-left: 5px;
+  color: currentColor;
+  vertical-align: -2px;
+  transition: transform 0.25s ease;
+}
+
+a:hover .external-link-icon,
+.project-card:hover .external-link-icon {
+  transform: translate(2px, -2px);
+}

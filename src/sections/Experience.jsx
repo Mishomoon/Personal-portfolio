@@ -67,7 +67,9 @@ function Experience() {
       <div className="container">
         <div className="experience-heading">
           <span className="section-eyebrow">MY BACKGROUND</span>
-          <h2>Experience & Education<span>.</span></h2>
+          <h2>
+            Experience & Education<span>.</span>
+          </h2>
           <p>
             My professional journey, learning experiences and education.
           </p>
@@ -98,7 +100,10 @@ function Experience() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.company} ↗
+                      {item.company}
+                      <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </a>
 
                     <p>{item.description}</p>
@@ -128,7 +133,10 @@ function Experience() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {item.school} ↗
+                    {item.school}
+                    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </a>
                 </article>
               ))}

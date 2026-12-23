@@ -436,3 +436,69 @@
     font-size: 8px;
   }
 }
+
+
+
+/* Consistent soft-skill icons */
+.soft-skill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soft-skill-icon svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+/* Mobile technical skills: hidden on desktop */
+.technical-skills-mobile {
+  display: none;
+}
+
+/* Keep both skill columns aligned */
+.skills-layout {
+  align-items: start;
+}
+
+/* Mobile technical skills */
+@media (max-width: 650px) {
+  .skills-orbit-area {
+    display: none;
+  }
+
+  .technical-skills-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+  }
+
+  .mobile-skill-group h4 {
+    color: var(--color-primary-light);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .mobile-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .mobile-skill-tags span {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--color-text);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .orbit-caption {
+    margin-top: 25px;
+  }
+}
