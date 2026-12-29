@@ -16,13 +16,13 @@ function About() {
         <div className="about-content">
 
           <div className="about-intro">
-            <h3>Curious by nature, creative by heart.</h3>
+            <h3>Learning, developing and building with technology.</h3>
 
             <p>
-              I'm Mashair, an Information Technology student
-              at Oulu University of Applied Sciences, Finland.
-              I'm interested in software development,
-              web technologies and creating digital experiences.
+              I'm an Information Technology student at Oulu University of Applied Sciences.
+               My studies focus on web development and software technologies.
+                I work on academic and personal projects to develop my programming skills
+                 and practical experience.
             </p>
 
             <p>

@@ -14,13 +14,13 @@ function Hero() {
           </h1>
 
           <h2>
-            IT Student & Aspiring Software Developer
+            IT Student 
           </h2>
 
           <p className="hero-description">
             I enjoy creating thoughtful digital experiences
             and building practical solutions through technology.
-            Currently studying Information Technology at OAMK.
+          Currently pursuing a Bachelor's degree in Information Technology at Oulu University of Applied Sciences.
           </p>
 
           <div className="hero-buttons">
@@ -33,9 +33,6 @@ function Hero() {
             </a>
           </div>
 
-          <p className="hero-location">
-            Based in Oulu, Finland
-          </p>
         </div>
 
         <div className="hero-image">
