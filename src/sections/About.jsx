@@ -1,67 +1,94 @@
+
 import "./About.css";
+import { usePreferences } from "../context/PreferencesContext";
+
 function About() {
+  const { language } = usePreferences();
+  const isFinnish = language === "fi";
+
+  const aboutDetails = [
+    {
+      number: "01",
+      title: isFinnish ? "Koulutus" : "Education",
+      description: isFinnish
+        ? "Opiskelen tietotekniikan insinööriksi Oulun ammattikorkeakoulussa."
+        : "Pursuing a Bachelor's degree in Information Technology at Oulu University of Applied Sciences.",
+    },
+    {
+      number: "02",
+      title: isFinnish ? "Kiinnostuksen kohteet" : "Areas of interest",
+      description: isFinnish
+        ? "Verkkokehitys, ohjelmistotekniikka ja käytännön sovellusten rakentaminen."
+        : "Web development, software engineering and building practical applications.",
+    },
+    {
+      number: "03",
+      title: isFinnish ? "Tämänhetkinen painopiste" : "Current focus",
+      description: isFinnish
+        ? "Ohjelmointitaitojeni kehittäminen opintojen, ryhmäprojektien ja omien projektien kautta."
+        : "Developing my programming skills through coursework, team projects and personal projects.",
+    },
+  ];
+
   return (
     <section className="about" id="about">
       <div className="container">
+        <div className="about-heading">
+          <span className="about-label">
+            {isFinnish ? "MINUSTA" : "ABOUT"}
+          </span>
 
-        <div className="section-heading">
-          <span className="section-label">A LITTLE ABOUT ME</span>
-          <h2>Getting to know <span>me.</span></h2>
+          <h2>
+            {isFinnish
+              ? "Taustani ja kiinnostuksen kohteeni."
+              : "Background & interests."}
+          </h2>
+
           <p>
-            A little about my background, interests and
-            what motivates me as a developer.
+            {isFinnish
+              ? "Tutustu koulutukseeni ja kiinnostukseeni teknologiaa kohtaan."
+              : "A closer look at my education and interests in technology."}
           </p>
         </div>
 
         <div className="about-content">
-
           <div className="about-intro">
-            <h3>Learning, developing and building with technology.</h3>
+            <span className="about-intro-label">
+              {isFinnish ? "HIEMAN MINUSTA" : "A BIT ABOUT ME"}
+            </span>
+
+            <h3>
+              {isFinnish
+                ? "Tietotekniikan opiskelija, jota kiinnostaa verkkokehitys."
+                : "Information Technology student with an interest in web development."}
+            </h3>
 
             <p>
-              I'm an Information Technology student at Oulu University of Applied Sciences.
-               My studies focus on web development and software technologies.
-                I work on academic and personal projects to develop my programming skills
-                 and practical experience.
+              {isFinnish
+                ? "Opiskelen tietotekniikan insinööriksi Oulun ammattikorkeakoulussa. Opintoihini kuuluu verkkokehitystä, ohjelmointia, tietokantoja ja ohjelmistoteknologioita."
+                : "I'm studying for a Bachelor's degree in Information Technology at Oulu University of Applied Sciences. My studies include web development, programming, databases and software technologies."}
             </p>
 
             <p>
-              I enjoy learning new technologies, solving problems
-              and turning ideas into practical projects.
-              I'm continuously developing my skills through
-              university studies and personal projects.
+              {isFinnish
+                ? "Opintojeni ohella työskentelen opintoihin liittyvien ja omien projektien parissa soveltaakseni oppimaani ja saadakseni käytännön kokemusta ohjelmistokehityksestä."
+                : "Alongside my studies, I work on academic and personal projects to apply what I learn and gain practical development experience."}
             </p>
           </div>
 
-          <div className="about-cards">
+          <div className="about-details">
+            {aboutDetails.map((item) => (
+              <article className="about-detail" key={item.number}>
+                <span className="about-detail-number">
+                  {item.number}
+                </span>
 
-            <article className="about-card">
-              <span>01</span>
-              <h3>My Background</h3>
-              <p>
-                IT student at OAMK, building a foundation
-                in software development and technology.
-              </p>
-            </article>
-
-            <article className="about-card">
-              <span>02</span>
-              <h3>What I Enjoy</h3>
-              <p>
-                Creating websites, exploring new technologies
-                and working on meaningful projects.
-              </p>
-            </article>
-
-            <article className="about-card">
-              <span>03</span>
-              <h3>My Approach</h3>
-              <p>
-                Curious, adaptable and always willing
-                to learn something new.
-              </p>
-            </article>
-
+                <div className="about-detail-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>

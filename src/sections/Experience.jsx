@@ -1,5 +1,6 @@
 
 import "./Experience.css";
+import { usePreferences } from "../context/PreferencesContext";
 
 const experience = [
   {
@@ -7,40 +8,50 @@ const experience = [
     company: "Startup Refugees",
     url: "https://startuprefugees.com/",
     period: "Nov 2023 – Present",
-    description:
-      "Supported employment activities, workshops and community events. Assisted with CV preparation, communication and translation.",
+    description: {
+      en: "Supported employment activities, workshops and community events. Assisted with CV preparation, communication and translation.",
+      fi: "Tuettiin työllistymiseen liittyvää toimintaa, työpajoja ja yhteisötapahtumia. Avustin ansioluetteloiden laatimisessa, viestinnässä ja käännöstyössä.",
+    },
   },
   {
     role: "Event Assistant",
     company: "University of Oulu · Prinse Seminar",
     url: "https://oulu.com/oia/ajankohtaista/prinse24-printocent-industry-seminar/",
     period: "Jun – Jul 2024",
-    description:
-      "Assisted with event coordination, guest guidance, registration and practical arrangements.",
+    description: {
+      en: "Assisted with event coordination, guest guidance, registration and practical arrangements.",
+      fi: "Avustin tapahtuman järjestelyissä, vieraiden opastamisessa, ilmoittautumisessa ja käytännön järjestelyissä.",
+    },
   },
   {
     role: "Business & Marketing Intern",
     company: "Palasia Design",
     url: "https://palasia.design/fi/kauppa/",
     period: "Jan – Mar 2025",
-    description:
-      "Participated in marketing activities, campaign planning and service design.",
+    description: {
+      en: "Participated in marketing activities, campaign planning and service design.",
+      fi: "Osallistuin markkinointiin, kampanjoiden suunnitteluun ja palvelumuotoiluun.",
+    },
   },
   {
     role: "Sales & Marketing Assistant",
     company: "Areum Beauty",
     url: "https://areum.fi/",
     period: "Nov 2024 – Jan 2025",
-    description:
-      "Supported product displays, inventory, marketing, sales and customer service.",
+    description: {
+      en: "Supported product displays, inventory, marketing, sales and customer service.",
+      fi: "Avustin tuotteiden esillepanossa, varastonhallinnassa, markkinoinnissa, myynnissä ja asiakaspalvelussa.",
+    },
   },
   {
     role: "Retail Assistant Intern",
     company: "K-Citymarket",
     url: "https://www.k-ruoka.fi/kauppa/k-citymarket-oulu-raksila",
     period: "Jul – Sep 2023",
-    description:
-      "Assisted customers, organised shelves, checked product prices and supported inventory tasks.",
+    description: {
+      en: "Assisted customers, organised shelves, checked product prices and supported inventory tasks.",
+      fi: "Avustin asiakkaita, järjestelin hyllyjä, tarkistin tuotteiden hintoja ja osallistuin varastotehtäviin.",
+    },
   },
 ];
 
@@ -61,23 +72,54 @@ const education = [
   },
 ];
 
+function ExternalLinkIcon() {
+  return (
+    <svg
+      className="external-link-icon"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 11L11 5M6 5H11V10"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Experience() {
+  const { language } = usePreferences();
+  const fi = language === "fi";
+
   return (
     <section className="experience-section" id="experience">
       <div className="container">
         <div className="experience-heading">
-          <span className="section-eyebrow">MY BACKGROUND</span>
+          <span className="section-eyebrow">
+            {fi ? "TAUSTANI" : "MY BACKGROUND"}
+          </span>
+
           <h2>
-            Experience & Education<span>.</span>
+            {fi ? "Työkokemus ja koulutus" : "Experience & Education"}
+            <span>.</span>
           </h2>
+
           <p>
-            My professional journey, learning experiences and education.
+            {fi
+              ? "Ammatillinen polkuni, oppimiskokemukseni ja koulutukseni."
+              : "My professional journey, learning experiences and education."}
           </p>
         </div>
 
         <div className="experience-layout">
           <div className="experience-column">
-            <h3 className="experience-column-title">Work Experience</h3>
+            <h3 className="experience-column-title">
+              {fi ? "Työkokemus" : "Work Experience"}
+            </h3>
 
             <div className="experience-list">
               {experience.map((item, index) => (
@@ -101,12 +143,10 @@ function Experience() {
                       rel="noopener noreferrer"
                     >
                       {item.company}
-                      <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      <ExternalLinkIcon />
                     </a>
 
-                    <p>{item.description}</p>
+                    <p>{item.description[language]}</p>
                   </div>
                 </article>
               ))}
@@ -114,17 +154,29 @@ function Experience() {
           </div>
 
           <div className="education-column">
-            <h3 className="experience-column-title">Education</h3>
+            <h3 className="experience-column-title">
+              {fi ? "Koulutus" : "Education"}
+            </h3>
 
             <div className="education-list">
               {education.map((item) => (
                 <article className="education-item" key={item.school}>
                   <span className="education-period">{item.period}</span>
 
-                  <h4>{item.qualification}</h4>
+                  <h4>
+                    {fi
+                      ? item.qualification === "Bachelor of Engineering"
+                        ? "Insinööri (AMK)"
+                        : "Ammatillinen perustutkinto"
+                      : item.qualification}
+                  </h4>
 
                   <span className="education-subject">
-                    {item.subject}
+                    {fi
+                      ? item.subject === "Information Technology"
+                        ? "Tietotekniikka"
+                        : "Liiketoiminta (Merkonomi)"
+                      : item.subject}
                   </span>
 
                   <a
@@ -134,9 +186,7 @@ function Experience() {
                     rel="noopener noreferrer"
                   >
                     {item.school}
-                    <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <ExternalLinkIcon />
                   </a>
                 </article>
               ))}

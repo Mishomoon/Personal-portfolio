@@ -4,14 +4,15 @@
 ================================= */
 
 .skills {
-  padding: 85px 0;
+  padding: 95px 0 45px;
   border-top: 1px solid var(--color-border);
   overflow: hidden;
 }
 
 .skills-heading {
   text-align: center;
-  margin-bottom: 65px;
+  max-width: 650px;
+  margin: 0 auto 65px;
 }
 
 .skills-eyebrow {
@@ -23,9 +24,9 @@
 
 .skills-heading h2 {
   font-family: var(--font-heading);
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(32px, 4vw, 44px);
   font-weight: 400;
-  margin: 12px 0;
+  margin: 14px 0;
 }
 
 .skills-heading h2 span {
@@ -35,8 +36,8 @@
 .skills-heading p {
   color: var(--color-text-muted);
   font-size: 14px;
+  line-height: 1.8;
 }
-
 
 /* =================================
    TWO COLUMN LAYOUT
@@ -44,8 +45,8 @@
 
 .skills-layout {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 35px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(35px, 5vw, 75px);
   align-items: start;
 }
 
@@ -54,13 +55,17 @@
   min-width: 0;
 }
 
+/* =================================
+   SUBHEADINGS
+================================= */
+
 .skills-subheading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
   min-height: 44px;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .skills-subheading h3 {
@@ -77,94 +82,125 @@
   height: 1px;
   flex-shrink: 0;
   background: var(--color-primary-light);
+  opacity: 0.65;
 }
 
-
 /* =================================
-   SOFT SKILLS
+   SOFT SKILL CARDS
 ================================= */
 
 .soft-skills-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
 }
 
 .soft-skill-card {
-  min-height: 145px;
-  padding: 16px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
+  min-width: 0;
+  min-height: 132px;
+  padding: 17px;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
 
-  transition: transform 0.3s ease,
-              border-color 0.3s ease,
-              background 0.3s ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Remove unnecessary decorative details */
+.soft-skill-card::before {
+  display: none;
 }
 
 .soft-skill-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--color-primary-light);
   background: var(--color-background-secondary);
 }
 
+.soft-skill-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .soft-skill-icon {
-  width: 38px;
-  height: 38px;
+  width: 39px;
+  height: 39px;
+
   display: grid;
   place-items: center;
-  border-radius: 11px;
-  background: rgba(190, 135, 165, 0.13);
+
   color: var(--color-primary-light);
-  font-size: 21px;
+  background: rgba(190, 135, 165, 0.10);
+  border: 1px solid rgba(190, 135, 165, 0.16);
+  border-radius: 11px;
+
+  transition: background 0.25s ease;
+}
+
+.soft-skill-card:hover .soft-skill-icon {
+  background: rgba(190, 135, 165, 0.18);
+}
+
+.soft-skill-icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
 }
 
 .soft-skill-number {
   color: var(--color-text-muted);
   font-size: 10px;
   letter-spacing: 1px;
+  opacity: 0.75;
 }
 
 .soft-skill-name {
+  color: var(--color-text);
   font-size: 12px;
   font-weight: 500;
-  color: var(--color-text);
-  line-height: 1.4;
+  line-height: 1.45;
+  margin: 18px 0 0;
+}
+
+/* Remove the extra bottom-right decorative dot */
+.soft-skill-accent {
+  display: none;
 }
 
 /* =================================
    TECHNICAL SKILLS ORBIT
 ================================= */
 
-.technical-skills {
-  min-width: 0;
-}
-
 .skills-orbit-area {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 540px;
   aspect-ratio: 1;
   margin: 0 auto;
 }
 
-/* STATIC CIRCLES */
+/* Orbit circles */
 
 .orbit-circle {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  border: 1px dashed rgba(190, 135, 165, 0.32);
+  border: 1px dashed rgba(190, 135, 165, 0.27);
   border-radius: 50%;
   pointer-events: none;
 }
-
 
 .orbit-circle-outer {
   width: 89.3%;
@@ -181,8 +217,7 @@
   height: 39.3%;
 }
 
-
-/* ANIMATED DOTS */
+/* Animated dots */
 
 .orbit-dot-track {
   position: absolute;
@@ -217,13 +252,12 @@
   left: 50%;
   transform: translateX(-50%);
 
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
 
   background: var(--color-primary-light);
-  box-shadow: 0 0 10px var(--color-primary-light),
-              0 0 20px rgba(190, 135, 165, 0.6);
+  box-shadow: 0 0 10px rgba(190, 135, 165, 0.65);
 }
 
 @keyframes orbit-spin {
@@ -237,7 +271,7 @@
 }
 
 /* =================================
-   SKILL LABELS
+   ORBIT LABELS
 ================================= */
 
 .orbit-label-group {
@@ -254,21 +288,22 @@
   align-items: center;
   justify-content: center;
 
-  padding: 8px 13px;
-  border: 1px solid rgba(190, 135, 165, 0.55);
+  padding: 7px 10px;
+  border: 1px solid rgba(190, 135, 165, 0.38);
   border-radius: 30px;
 
   background: var(--color-background);
   color: var(--color-text);
 
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
 
-  transition: border-color 0.25s ease,
-              background 0.25s ease,
-              color 0.25s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
 
   pointer-events: auto;
   z-index: 2;
@@ -281,28 +316,23 @@
   z-index: 5;
 }
 
-/* INNER RING */
-
 .orbit-label-inner {
-  font-size: 11px;
-  padding: 8px 12px;
-}
-
-/* MIDDLE RING */
-
-.orbit-label-middle {
-  font-size: 10px;
-}
-
-/* OUTER RING */
-
-.orbit-label-outer {
   font-size: 10px;
   padding: 7px 10px;
 }
 
+.orbit-label-middle {
+  font-size: 9px;
+  padding: 6px 9px;
+}
+
+.orbit-label-outer {
+  font-size: 9px;
+  padding: 6px 8px;
+}
+
 /* =================================
-   CENTRE
+   ORBIT CENTRE
 ================================= */
 
 .skills-center {
@@ -338,12 +368,137 @@
   color: var(--color-text-secondary);
 }
 
-
 .orbit-caption {
   text-align: center;
   color: var(--color-text-muted);
-  font-size: 13px;
-  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* =================================
+   MOBILE TECHNICAL SKILLS
+================================= */
+
+.technical-skills-mobile {
+  display: none;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1100px) {
+  .skills-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 60px;
+  }
+
+  .soft-skills-grid {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .skills-orbit-area {
+    max-width: 540px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 650px) {
+  .skills {
+    padding: 65px 0;
+  }
+
+  .skills-heading {
+    margin-bottom: 42px;
+  }
+
+  .skills-heading h2 {
+    font-size: 31px;
+  }
+
+  .skills-heading p {
+    max-width: 320px;
+    margin: 0 auto;
+    font-size: 13px;
+  }
+
+  .skills-subheading {
+    margin-bottom: 24px;
+  }
+
+  .skills-subheading h3 {
+    font-size: 23px;
+  }
+
+  .soft-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .soft-skill-card {
+    min-height: 120px;
+    padding: 14px;
+  }
+
+  .soft-skill-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .soft-skill-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .soft-skill-name {
+    font-size: 11px;
+  }
+
+  /* Use grouped technical skills on narrow screens */
+
+  .skills-orbit-area {
+    display: none;
+  }
+
+  .technical-skills-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .mobile-skill-group h4 {
+    color: var(--color-primary-light);
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+
+  .mobile-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mobile-skill-tags span {
+    border: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--color-text);
+    border-radius: 20px;
+    padding: 8px 11px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .orbit-caption {
+    margin-top: 24px;
+    font-size: 12px;
+  }
 }
 
 /* =================================
@@ -355,150 +510,8 @@
     animation: none;
   }
 
-  .soft-skill-card {
+  .soft-skill-card,
+  .soft-skill-icon {
     transition: none;
-  }
-}
-
-/* =================================
-   TABLET
-================================= */
-
-@media (max-width: 1100px) {
-  .skills-layout {
-    grid-template-columns: 1fr;
-    gap: 65px;
-  }
-
-  .soft-skills-grid {
-    max-width: 650px;
-    margin: 0 auto;
-  }
-
-  .skills-orbit-area {
-    max-width: 560px;
-  }
-}
-
-/* =================================
-   MOBILE
-================================= */
-
-@media (max-width: 600px) {
-  .skills {
-    padding: 60px 0;
-  }
-
-  .skills-heading {
-    margin-bottom: 40px;
-  }
-
-  .skills-heading h2 {
-    font-size: 31px;
-  }
-
-  .skills-heading p {
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .skills-subheading h3 {
-    font-size: 23px;
-  }
-
-  .soft-skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .soft-skill-card {
-    min-height: 125px;
-    padding: 13px;
-  }
-
-  .skills-orbit-area {
-    width: 100%;
-    max-width: 480px;
-  }
-
-  .orbit-label {
-    font-size: 9px;
-    padding: 6px 8px;
-  }
-
-  .orbit-label-middle,
-  .orbit-label-outer {
-    font-size: 8px;
-    padding: 5px 7px;
-  }
-
-  .skills-center-text {
-    font-size: 8px;
-  }
-}
-
-
-
-/* Consistent soft-skill icons */
-.soft-skill-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.soft-skill-icon svg {
-  width: 23px;
-  height: 23px;
-  display: block;
-}
-
-/* Mobile technical skills: hidden on desktop */
-.technical-skills-mobile {
-  display: none;
-}
-
-/* Keep both skill columns aligned */
-.skills-layout {
-  align-items: start;
-}
-
-/* Mobile technical skills */
-@media (max-width: 650px) {
-  .skills-orbit-area {
-    display: none;
-  }
-
-  .technical-skills-mobile {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    margin-top: 25px;
-  }
-
-  .mobile-skill-group h4 {
-    color: var(--color-primary-light);
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 12px;
-  }
-
-  .mobile-skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-  }
-
-  .mobile-skill-tags span {
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.035);
-    color: var(--color-text);
-    border-radius: 20px;
-    padding: 8px 12px;
-    font-size: 0.78rem;
-    line-height: 1.3;
-  }
-
-  .orbit-caption {
-    margin-top: 25px;
   }
 }

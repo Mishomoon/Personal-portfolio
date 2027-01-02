@@ -115,8 +115,9 @@ section {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(33, 26, 33, 0.96);
+  background: var(--color-background);
   backdrop-filter: blur(12px);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .navbar-links a {
@@ -401,4 +402,55 @@ section {
 a:hover .external-link-icon,
 .project-card:hover .external-link-icon {
   transform: translate(2px, -2px);
+}
+
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.navbar-control:hover {
+  color: var(--color-primary-light);
+}
+
+.language-toggle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.theme-toggle {
+  font-size: 19px;
+}
+
+@media (max-width: 768px) {
+  .navbar-actions {
+    gap: 5px;
+  }
+
+  .navbar-control {
+    min-width: 30px;
+    padding: 0 5px;
+  }
+
+  .navbar-cta {
+    margin-left: 5px;
+  }
 }

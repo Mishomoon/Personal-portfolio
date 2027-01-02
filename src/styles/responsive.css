@@ -727,3 +727,81 @@ button:hover .external-link-icon {
     gap: 16px;
   }
 }
+
+
+/* =========================================
+   ABOUT — EDITORIAL RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+  .about {
+    padding: 80px 0;
+  }
+
+  .about-heading {
+    margin-bottom: 55px;
+  }
+
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .about-intro {
+    max-width: 680px;
+  }
+
+  .about-details {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding: 65px 0;
+  }
+
+  .about-heading {
+    margin-bottom: 38px;
+    text-align: left;
+  }
+
+  .about-heading h2 {
+    font-size: 34px;
+    letter-spacing: -0.7px;
+  }
+
+  .about-heading p {
+    font-size: 13px;
+  }
+
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .about-intro {
+    width: 100%;
+    max-width: none;
+  }
+
+  .about-intro h3 {
+    font-size: 27px;
+    margin: 17px 0 20px;
+  }
+
+  .about-intro p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .about-details {
+    width: 100%;
+  }
+
+  .about-detail {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding: 21px 0;
+  }
+}

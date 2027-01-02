@@ -1,8 +1,12 @@
 
 import { useState } from "react";
 import "./Contact.css";
+import { usePreferences } from "../context/PreferencesContext";
 
 function Contact() {
+  const { language } = usePreferences();
+  const fi = language === "fi";
+
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -30,12 +34,16 @@ function Contact() {
         const data = await response.json();
         setError(
           data.errors?.map((item) => item.message).join(", ") ||
-            "Something went wrong. Please try again."
+            (fi
+              ? "Jotain meni pieleen. Yritä uudelleen."
+              : "Something went wrong. Please try again.")
         );
       }
     } catch {
       setError(
-        "Unable to send your message. Please check your connection and try again."
+        fi
+          ? "Viestin lähettäminen epäonnistui. Tarkista internetyhteytesi ja yritä uudelleen."
+          : "Unable to send your message. Please check your connection and try again."
       );
     } finally {
       setSending(false);
@@ -48,15 +56,16 @@ function Contact() {
         <div className="contact-layout">
 
           <div className="contact-intro">
-            <span className="section-eyebrow">GET IN TOUCH</span>
+            <span className="section-eyebrow">
+              {fi ? "OTA YHTEYTTÄ" : "GET IN TOUCH"}
+            </span>
 
-            <h2>Let's connect!</h2>
+            <h2>{fi ? "Ollaan yhteydessä!" : "Let's connect!"}</h2>
 
             <p>
-              I'm currently looking for internship opportunities,
-              entry-level roles and opportunities to grow in the IT field.
-              If you have an opportunity, a project or simply want to connect,
-              I'd love to hear from you.
+              {fi
+                ? "Etsin parhaillani harjoittelupaikkoja, urani alkuvaiheen työtehtäviä ja mahdollisuuksia kehittyä IT-alalla. Jos sinulla on tarjota mahdollisuus, projekti tai haluat muuten vain verkostoitua, kuulisin siitä mielelläni."
+                : "I'm currently looking for internship opportunities, entry-level roles and opportunities to grow in the IT field. If you have an opportunity, a project or simply want to connect, I'd love to hear from you."}
             </p>
 
             {submitted ? (
@@ -65,13 +74,18 @@ function Contact() {
                   <span>✓</span>
                 </div>
 
-                <span className="success-eyebrow">MESSAGE SENT</span>
+                <span className="success-eyebrow">
+                  {fi ? "VIESTI LÄHETETTY" : "MESSAGE SENT"}
+                </span>
 
-                <h3>Thank you for reaching out!</h3>
+                <h3>
+                  {fi ? "Kiitos yhteydenotostasi!" : "Thank you for reaching out!"}
+                </h3>
 
                 <p>
-                  Your message has been received.
-                  I'll get back to you as soon as I can.
+                  {fi
+                    ? "Viestisi on vastaanotettu. Palaan asiaan mahdollisimman pian."
+                    : "Your message has been received. I'll get back to you as soon as I can."}
                 </p>
 
                 <button
@@ -82,7 +96,7 @@ function Contact() {
                     setError("");
                   }}
                 >
-                  Send another message
+                  {fi ? "Lähetä toinen viesti" : "Send another message"}
                   <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -97,18 +111,22 @@ function Contact() {
                 />
 
                 <div className="form-group">
-                  <label htmlFor="contact-name">Your name</label>
+                  <label htmlFor="contact-name">
+                    {fi ? "Nimi" : "Your name"}
+                  </label>
                   <input
                     id="contact-name"
                     type="text"
                     name="name"
-                    placeholder="Your name"
+                    placeholder={fi ? "Kirjoita nimesi" : "Your name"}
                     required
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="contact-email">Email address</label>
+                  <label htmlFor="contact-email">
+                    {fi ? "Sähköpostiosoite" : "Email address"}
+                  </label>
                   <input
                     id="contact-email"
                     type="email"
@@ -120,7 +138,7 @@ function Contact() {
 
                 <div className="form-group">
                   <label htmlFor="contact-topic">
-                    What would you like to discuss?
+                    {fi ? "Mistä haluaisit keskustella?" : "What would you like to discuss?"}
                   </label>
 
                   <select
@@ -130,22 +148,36 @@ function Contact() {
                     defaultValue=""
                   >
                     <option value="" disabled>
-                      Choose a topic
+                      {fi ? "Valitse aihe" : "Choose a topic"}
                     </option>
-                    <option>Job opportunity</option>
-                    <option>Internship</option>
-                    <option>Collaboration</option>
-                    <option>Networking</option>
-                    <option>Other</option>
+                    <option value="Job opportunity">
+                      {fi ? "Työmahdollisuus" : "Job opportunity"}
+                    </option>
+                    <option value="Internship">
+                      {fi ? "Harjoittelu" : "Internship"}
+                    </option>
+                    <option value="Collaboration">
+                      {fi ? "Yhteistyö" : "Collaboration"}
+                    </option>
+                    <option value="Networking">
+                      {fi ? "Verkostoituminen" : "Networking"}
+                    </option>
+                    <option value="Other">
+                      {fi ? "Muu aihe" : "Other"}
+                    </option>
                   </select>
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="contact-message">Your message</label>
+                  <label htmlFor="contact-message">
+                    {fi ? "Viestisi" : "Your message"}
+                  </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    placeholder="Write your message..."
+                    placeholder={
+                      fi ? "Kirjoita viestisi..." : "Write your message..."
+                    }
                     rows="4"
                     required
                   />
@@ -162,7 +194,9 @@ function Contact() {
                   className="contact-submit"
                   disabled={sending}
                 >
-                  {sending ? "Sending..." : "Send message"}
+                  {sending
+                    ? fi ? "Lähetetään..." : "Sending..."
+                    : fi ? "Lähetä viesti" : "Send message"}
 
                   {!sending && (
                     <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -193,7 +227,7 @@ function Contact() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Connect with me
+                {fi ? "Ota yhteyttä LinkedInissä" : "Connect with me"}
                 <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -207,7 +241,7 @@ function Contact() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Explore my repositories
+                {fi ? "Tutustu projekteihini" : "Explore my repositories"}
                 <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M5 11L11 5M6 5H11V10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -215,23 +249,27 @@ function Contact() {
             </div>
 
             <div className="contact-group">
-              <span className="contact-label">LOCATION</span>
+              <span className="contact-label">
+                {fi ? "SIJAINTI" : "LOCATION"}
+              </span>
               <p>Oulu, Finland</p>
             </div>
 
             <div className="contact-cv">
-              <span className="contact-label">DOWNLOAD MY CV</span>
+              <span className="contact-label">
+                {fi ? "LATAA ANSIOLUETTELO" : "DOWNLOAD MY CV"}
+              </span>
 
               <div className="cv-links">
                 <a href="/cv/Mashair_Jafer_CV_2026.pdf" download>
-                  English CV
+                  {fi ? "Englanninkielinen CV" : "English CV"}
                   <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M8 2V12M4.5 8.5L8 12L11.5 8.5M3 14H13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
 
                 <a href="/cv/Ansioluettelo_Mashair_Jafer.pdf" download>
-                  Finnish CV
+                  {fi ? "Suomenkielinen CV" : "Finnish CV"}
                   <svg className="external-link-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M8 2V12M4.5 8.5L8 12L11.5 8.5M3 14H13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
